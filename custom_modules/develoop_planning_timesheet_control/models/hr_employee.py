@@ -220,6 +220,16 @@ class HrEmployee(models.Model):
             day_start = fields.Datetime.to_datetime(day)
             day_end = day_start + timedelta(days=1)
 
+            # Obtener empleados con ausencias confirmadas para ese día.
+            leaves = self.env["hr.leave"].search([
+                ("employee_id", "in", employees.ids),
+                ("state", "=", "validate"),
+                ("date_from", "<", day_end),
+                ("date_to", ">", day_start),
+            ])
+
+            employees_on_leave = set(leaves.mapped("employee_id").ids)
+
             slots = Slot.search([
                 ("start_datetime", ">=", day_start),
                 ("start_datetime", "<", day_end),
@@ -236,6 +246,11 @@ class HrEmployee(models.Model):
 
             lines = []
             for employee in employees:
+
+                # No contabilizar empleados con ausencias confirmadas.
+                if employee.id in employees_on_leave:
+                    continue
+
                 planned = hours_by_employee.get(employee.id, 0.0)
                 target = employee.x_plannable_hours
 

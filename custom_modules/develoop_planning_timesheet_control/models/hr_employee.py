@@ -30,7 +30,7 @@ class HrEmployee(models.Model):
             ("active", "=", True),
             ("department_id.name", "in", department_names),
             ("work_email", "!=", False),
-        ])
+        ],limit=5)
 
         Attendance = self.env["hr.attendance"]
         AnalyticLine = self.env["account.analytic.line"]
@@ -186,8 +186,10 @@ class HrEmployee(models.Model):
                 total_pending=total_pending,
             )
 
+            subject = (f"{template_ctx._render_field('subject', [employee.id])[employee.id]}" f" - {employee.name} - {today.strftime('%d/%m/%Y')}")
+
             self.env["mail.mail"].create({
-                "subject": template_ctx._render_field("subject", [employee.id])[employee.id],
+                "subject": subject,
                 "body_html": template_ctx._render_field("body_html", [employee.id])[employee.id],
                 "email_from": template_ctx._render_field("email_from", [employee.id])[employee.id],
                 "email_to": employee.work_email,

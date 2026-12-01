@@ -29,10 +29,12 @@ class AccountMoveLine(models.Model):
     def get_print_name(self):
         self.ensure_one()
 
-        if not self.product_id:
-            return self.name
+        name = (self.name or '').strip()
 
-        if not self.name:
+        if not self.product_id:
+            return name
+
+        if not name:
             return self.product_id.name
 
         product_names = {
@@ -41,10 +43,10 @@ class AccountMoveLine(models.Model):
         }
 
         for product_name in product_names:
-            if self.name == product_name:
-                return self.name
+            if name == product_name:
+                return name
 
-            if self.name.startswith(product_name):
-                return self.name[len(product_name):].lstrip()
+            if name.startswith(product_name):
+                return name[len(product_name):].strip()
 
-        return self.name
+        return name

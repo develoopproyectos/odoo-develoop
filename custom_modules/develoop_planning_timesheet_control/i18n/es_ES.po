@@ -1,0 +1,382 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* develoop_planning_timesheet_control
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 20:34+0000\n"
+"PO-Revision-Date: 2026-12-02 20:34+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,subject:develoop_planning_timesheet_control.mail_template_absence_reminder
+msgid ""
+"\n"
+"                Recordatorio de próximas ausencias - Inicio en {{ ctx.get('reminder_days', 5) }} días ({{ ctx.get('target_date', '') }})\n"
+"            "
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,body_html:develoop_planning_timesheet_control.mail_template_timesheet_urgent
+msgid ""
+"<div>\n"
+"                    <p>Hola <t t-out=\"object.name\"/>,</p>\n"
+"\n"
+"                    <p>\n"
+"                        Llegamos a final de semana y seguimos detectando descuadres en tus registros de la semana pasada en los siguientes días: <strong>(<t t-out=\"len(ctx.get('Dias_Faltantes', []))\"/>)</strong>\n"
+"                    </p>\n"
+"                    <p>\n"
+"                        Te recordamos que las horas de asistencia (tu fichaje) y las horas imputadas en tu parte de trabajo tienen que ser exactamente iguales.\n"
+"                    </p>\n"
+"                    <p>\n"
+"                        Es <strong>estrictamente necesario e imprescindible</strong> que dejes esto resuelto hoy mismo. \n"
+"                        Tener diferencias entre el fichaje y el parte de horas, o dejar días sin imputar, bloquea los cierres de facturación y el correcto seguimiento de los proyectos.\n"
+"                    </p>\n"
+"                    <p>\n"
+"                        Por favor, paraliza lo que estés haciendo y actualízalo inmediatamente para que ambos registros coincidan. Gracias.\n"
+"                    </p>\n"
+"                    <p>\n"
+"                        <strong>Semana revisada:</strong>\n"
+"                        <t t-out=\"ctx.get('Semana_Anterior')\"/>\n"
+"                    </p>\n"
+"\n"
+"                    <table border=\"1\" cellpadding=\"5\" cellspacing=\"0\">\n"
+"                        <thead>\n"
+"                            <tr>\n"
+"                                <th>Fecha</th>\n"
+"                                <th>Horas de asistencia</th>\n"
+"                                <th>Horas imputadas</th>\n"
+"                                <th>Horas pendientes</th>\n"
+"                                <th>Horas en exceso</th>\n"
+"                            </tr>\n"
+"                        </thead>\n"
+"                        <tbody>\n"
+"                            <tr t-foreach=\"ctx.get('Dias_Faltantes', [])\" t-as=\"day\">\n"
+"                                <td><t t-out=\"day['fecha']\"/></td>\n"
+"                                <td><t t-out=\"day['horas_asistencia_display']\"/></td>\n"
+"                                <td><t t-out=\"day['horas_imputadas_display']\"/></td>\n"
+"                                <td><t t-out=\"day['horas_pendientes_display']\"/></td>\n"
+"                                <td><t t-out=\"day['horas_exceso_display']\"/></td>\n"
+"                            </tr>\n"
+"                        </tbody>\n"
+"                    </table>\n"
+"                </div>\n"
+"            "
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,body_html:develoop_planning_timesheet_control.mail_template_timesheet_reminder
+msgid ""
+"<div>\n"
+"                    <p>Hola <t t-out=\"object.name\"/>,</p>\n"
+"\n"
+"                    <p>\n"
+"                        Revisando los registros de la semana pasada, hemos detectado un descuadre en tus registros\n"
+"                        <span>\n"
+"                            (días pendientes:\n"
+"                            <t t-out=\"len(ctx.get('Dias_Faltantes', []))\"/>)\n"
+"                        </span>.\n"
+"                        Esto puede ocurrir por dos motivos: o bien te has olvidado de imputar horas en tu parte de trabajo, \n"
+"                        o bien las horas de tu fichaje de asistencia no coinciden con las horas imputadas. Recuerda que es muy importante \n"
+"                        que ambos registros cuadren y tengan la misma cantidad de horas.\n"
+"                    </p>\n"
+"                    <p>Por favor, cuando tengas un momento a lo largo del día de hoy, revisa y completa tus registros para llevarlo todo al día.</p>\n"
+"                    <p>¡Muchas gracias y a por el martes!</p>\n"
+"\n"
+"                    <p>\n"
+"                        <strong>Semana revisada:</strong>\n"
+"                        <t t-out=\"ctx.get('Semana_Anterior')\"/>\n"
+"                    </p>\n"
+"\n"
+"                    <table border=\"1\" cellpadding=\"5\" cellspacing=\"0\">\n"
+"                        <thead>\n"
+"                            <tr>\n"
+"                                <th>Fecha</th>\n"
+"                                <th>Horas de asistencia</th>\n"
+"                                <th>Horas imputadas</th>\n"
+"                                <th>Horas pendientes</th>\n"
+"                                <th>Horas en exceso</th>\n"
+"                            </tr>\n"
+"                        </thead>\n"
+"                        <tbody>\n"
+"                            <tr t-foreach=\"ctx.get('Dias_Faltantes', [])\" t-as=\"day\">\n"
+"                                <td><t t-out=\"day['fecha']\"/></td>\n"
+"                                <td><t t-out=\"day['horas_asistencia_display']\"/></td>\n"
+"                                <td><t t-out=\"day['horas_imputadas_display']\"/></td>\n"
+"                                <td><t t-out=\"day['horas_pendientes_display']\"/></td>\n"
+"                                <td><t t-out=\"day['horas_exceso_display']\"/></td>\n"
+"                            </tr>\n"
+"                        </tbody>\n"
+"                    </table>\n"
+"                </div>\n"
+"            "
+msgstr ""
+"<div data-oe-version=\"2.0\">\n"
+"                    <p style=\"border-radius:0px;border-style:none;padding:0px;margin:0px 0 16px 0;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\">Hola <t t-out=\"object.name\"/>,</p>\n"
+"\n"
+"                    <p style=\"border-radius:0px;border-style:none;padding:0px;margin:0px 0 16px 0;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\">\n"
+"                        Revisando los registros de la semana pasada, hemos detectado un descuadre en tus registros\n"
+"                        <span>\n"
+"                            (días pendientes:\n"
+"                            <t t-out=\"len(ctx.get('Dias_Faltantes', []))\"/>)\n"
+"                        </span>.&nbsp;<br/><br/>Esto puede ocurrir por dos motivos: o bien te has olvidado de imputar horas en tu parte de trabajo, \n"
+"                        o bien las horas de tu fichaje de asistencia no coinciden con las horas imputadas. Recuerda que es muy importante \n"
+"                        que ambos registros cuadren y tengan la misma cantidad de horas.\n"
+"                    </p>\n"
+"                    <p style=\"border-radius:0px;border-style:none;padding:0px;margin:0px 0 16px 0;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\">Por favor, cuando tengas un momento a lo largo del día de hoy, revisa y completa tus registros para llevarlo todo al día.</p>\n"
+"                    <p style=\"border-radius:0px;border-style:none;padding:0px;margin:0px 0 16px 0;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\">¡Muchas gracias y a por el martes!</p>\n"
+"\n"
+"                    <p style=\"border-radius:0px;border-style:none;padding:0px;margin:0px 0 16px 0;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\">\n"
+"                        <strong style=\"border-radius:0px;border-style:none;padding:0px;margin:0px;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;font-weight:bolder;\">Semana revisada:</strong>\n"
+"                        <t t-out=\"ctx.get('Semana_Anterior')\"/>\n"
+"                    </p>\n"
+"\n"
+"                    <table border=\"1\" cellpadding=\"5\" cellspacing=\"0\" style=\"border-radius:0px;border-style:outset;padding:0px;margin:0px;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:1px;border-bottom-width:1px;border-right-width:1px;border-top-width:1px;border-collapse:collapse;caption-side:bottom;\">\n"
+"                        \n"
+"                        <tbody style=\"border-radius:0px;border-style:none;padding:0px;margin:0px;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\"><tr style=\"border-radius:0px;border-style:none;padding:0px;margin:0px;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\">\n"
+"                                <th class=\"o_table_header\" style=\"border-radius: 0px; border-style: none; padding: 5px; margin: 0px; box-sizing: border-box; border-color: #e4e4e4; border-width: 0px; text-align: start; font-weight: 900;\">Fecha</th>\n"
+"                                <th class=\"o_table_header\" style=\"border-radius: 0px; border-style: none; padding: 5px; margin: 0px; box-sizing: border-box; border-color: #e4e4e4; border-width: 0px; text-align: start; font-weight: 900;\">Horas de asistencia</th>\n"
+"                                <th class=\"o_table_header\" style=\"border-radius: 0px; border-style: none; padding: 5px; margin: 0px; box-sizing: border-box; border-color: #e4e4e4; border-width: 0px; text-align: start; font-weight: 900;\">Horas imputadas</th>\n"
+"                                <th class=\"o_table_header\" style=\"border-radius: 0px; border-style: none; padding: 5px; margin: 0px; box-sizing: border-box; border-color: #e4e4e4; border-width: 0px; text-align: start; font-weight: 900;\">Horas pendientes</th>\n"
+"                                <th class=\"o_table_header\" style=\"border-radius: 0px; border-style: none; padding: 5px; margin: 0px; box-sizing: border-box; border-color: #e4e4e4; border-width: 0px; text-align: start; font-weight: 900;\">Horas en exceso</th>\n"
+"                            </tr>\n"
+"                            <tr t-foreach=\"ctx.get('Dias_Faltantes', [])\" t-as=\"day\" style=\"border-radius:0px;border-style:none;padding:0px;margin:0px;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\">\n"
+"                                <td style=\"border-radius:0px;border-style:none;padding:5px;margin:0px;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\"><t t-out=\"day['fecha']\"/></td>\n"
+"                                <td style=\"border-radius:0px;border-style:none;padding:5px;margin:0px;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\"><t t-out=\"day['horas_asistencia_display']\"/></td>\n"
+"                                <td style=\"border-radius:0px;border-style:none;padding:5px;margin:0px;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\"><t t-out=\"day['horas_imputadas_display']\"/></td>\n"
+"                                <td style=\"border-radius:0px;border-style:none;padding:5px;margin:0px;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\"><t t-out=\"day['horas_pendientes_display']\"/></td>\n"
+"                                <td style=\"border-radius:0px;border-style:none;padding:5px;margin:0px;box-sizing:border-box;border-left-color:#e4e4e4;border-bottom-color:#e4e4e4;border-right-color:#e4e4e4;border-top-color:#e4e4e4;border-left-width:0px;border-bottom-width:0px;border-right-width:0px;border-top-width:0px;\"><t t-out=\"day['horas_exceso_display']\"/></td>\n"
+"                            </tr>\n"
+"                        </tbody>\n"
+"                    </table>\n"
+"                </div>\n"
+"            "
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,body_html:develoop_planning_timesheet_control.mail_template_daily_planning_report
+msgid ""
+"<div>\n"
+"                    <p>Hola equipo,</p>\n"
+"                    <p>\n"
+"                        A continuación os comparto el estado de la planificación\n"
+"                        para el día de hoy y el próximo día laborable.\n"
+"                        Por favor, revisad los casos con horas pendientes de\n"
+"                        asignar o excedidas.\n"
+"                    </p>\n"
+"\n"
+"                    <h3>\n"
+"                        HOY (\n"
+"                            <t t-if=\"ctx.get('report_data', {}).get('today')\" t-out=\"ctx.get('report_data', {}).get('today').strftime('%d/%m/%Y')\"/>\n"
+"                        )\n"
+"                    </h3>\n"
+"                    <t t-foreach=\"ctx.get('report_data', {}).get('today_lines', [])\" t-as=\"line\">\n"
+"                        <p>\n"
+"                            <t t-out=\"line['status']\"/>\n"
+"                            <t t-out=\"line['description']\"/> -\n"
+"                            <t t-out=\"line['name']\"/>:\n"
+"                            <t t-out=\"'%.2f' % line['hours']\"/>h\n"
+"                        </p>\n"
+"                    </t>\n"
+"\n"
+"                    <h3>\n"
+"                        PRÓXIMO DÍA LABORABLE (\n"
+"                            <t t-if=\"ctx.get('report_data', {}).get('tomorrow')\" t-out=\"ctx.get('report_data', {}).get('tomorrow').strftime('%d/%m/%Y')\"/>\n"
+"                        )\n"
+"                    </h3>\n"
+"                    <t t-foreach=\"ctx.get('report_data', {}).get('tomorrow_lines', [])\" t-as=\"line\">\n"
+"                        <p>\n"
+"                            <t t-out=\"line['status']\"/>\n"
+"                            <t t-out=\"line['description']\"/> -\n"
+"                            <t t-out=\"line['name']\"/>:\n"
+"                            <t t-out=\"'%.2f' % line['hours']\"/>h\n"
+"                        </p>\n"
+"                    </t>\n"
+"\n"
+"                    <p>Un saludo,</p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,body_html:develoop_planning_timesheet_control.mail_template_absence_reminder
+msgid ""
+"<div>\n"
+"                    <p>Hola,</p>\n"
+"                    <p>\n"
+"                        Este es un recordatorio de los recursos que estarán\n"
+"                        ausentes a partir de dentro de\n"
+"                        <strong>\n"
+"                            <t t-out=\"ctx.get('reminder_days', 5)\"/>\n"
+"                            días\n"
+"                        </strong>:\n"
+"                    </p>\n"
+"\n"
+"                    <table style=\"width: 100%; border-collapse: collapse;\" border=\"1\" cellpadding=\"6\" cellspacing=\"0\">\n"
+"                        <thead>\n"
+"                            <tr style=\"background-color: #eeeeee;\">\n"
+"                                <th>Recurso</th>\n"
+"                                <th>Departamento / Equipo</th>\n"
+"                                <th>Fecha de inicio</th>\n"
+"                                <th>Fecha de fin</th>\n"
+"                                <th>Duración</th>\n"
+"                            </tr>\n"
+"                        </thead>\n"
+"                        <tbody>\n"
+"                            <tr t-foreach=\"ctx.get('absence_rows', [])\" t-as=\"row\">\n"
+"                                <td><t t-out=\"row.get('employee', '')\"/></td>\n"
+"                                <td><t t-out=\"row.get('department', '')\"/></td>\n"
+"                                <td><t t-out=\"row.get('date_from', '')\"/></td>\n"
+"                                <td><t t-out=\"row.get('date_to', '')\"/></td>\n"
+"                                <td><t t-out=\"row.get('duration', '')\"/></td>\n"
+"                            </tr>\n"
+"                        </tbody>\n"
+"                    </table>\n"
+"                    <br/>\n"
+"                    <p>Por favor, tened en cuenta estas ausencias para la planificación de tareas y proyectos.</p>\n"
+"\n"
+"                    <p>Un saludo,<br/>\n"
+"                    <t t-out=\"object.company_id.name\"/></p>\n"
+"                </div>\n"
+"            "
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
+msgid "<span>Days</span>"
+msgstr "<span>Dias</span>"
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,name:develoop_planning_timesheet_control.mail_template_absence_reminder
+msgid "Absence Reminder"
+msgstr "Recordatorio de Ausencias"
+
+#. module: develoop_planning_timesheet_control
+#: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
+msgid "Absence Reminder Period"
+msgstr "Periodo de Recordatorio de Ausencias"
+
+#. module: develoop_planning_timesheet_control
+#: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
+msgid "Additional Recipients"
+msgstr "Destinatarios Adicionales"
+
+#. module: develoop_planning_timesheet_control
+#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_res_config_settings__absence_reminder_days
+msgid "Antelación del recordatorio"
+msgstr "Antelación del recordatorio"
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,subject:develoop_planning_timesheet_control.mail_template_timesheet_urgent
+msgid ""
+"Asunto: IMPORTANTE: Regularización urgente de tu parte de horas y fichajes"
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,name:develoop_planning_timesheet_control.mail_template_timesheet_reminder
+msgid "Aviso del Martes (Recordatorio Amistoso)"
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,name:develoop_planning_timesheet_control.mail_template_timesheet_urgent
+msgid "Aviso del Viernes (Recordatorio Directo y Urgente)"
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:ir.model,name:develoop_planning_timesheet_control.model_res_config_settings
+msgid "Config Settings"
+msgstr "Opciones de Configuración"
+
+#. module: develoop_planning_timesheet_control
+#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_res_config_settings__additional_recipients_employees_ids
+msgid "Additional Recipients"
+msgstr "Destinatarios adicionales"
+
+#. module: develoop_planning_timesheet_control
+#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_hr_leave__display_name
+#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: develoop_planning_timesheet_control
+#: model:ir.model,name:develoop_planning_timesheet_control.model_hr_employee
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: develoop_planning_timesheet_control
+#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_hr_employee__id
+#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_hr_leave__id
+#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
+msgid "Notifications"
+msgstr "Notificaciones"
+
+#. module: develoop_planning_timesheet_control
+#: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
+msgid "Number of days before the employee's leave occurs."
+msgstr "Número de días que faltan para que comiencen las ausencias del empleado."
+
+#. module: develoop_planning_timesheet_control
+#: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
+#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_res_config_settings__notify_recipient_department_id
+msgid "Recipient Department"
+msgstr "Departamento destinatario"
+
+#. module: develoop_planning_timesheet_control
+#: model:ir.actions.server,name:develoop_planning_timesheet_control.ir_cron_daily_absence_reminder_ir_actions_server
+msgid "Recordatorio de ausencias aprobadas"
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,subject:develoop_planning_timesheet_control.mail_template_timesheet_reminder
+msgid ""
+"Recordatorio: Revisión de fichajes y parte de horas de la semana pasada"
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,name:develoop_planning_timesheet_control.mail_template_daily_planning_report
+msgid "Reporte Diario de Planificación"
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,subject:develoop_planning_timesheet_control.mail_template_daily_planning_report
+msgid ""
+"Reporte Diario de Planificación Corto Plazo - {{ ctx.get('report_data', "
+"{}).get('today', '') }}"
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:ir.actions.server,name:develoop_planning_timesheet_control.ir_cron_daily_planning_report_ir_actions_server
+msgid "Reporte diario de planificación"
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:ir.actions.server,name:develoop_planning_timesheet_control.ir_cron_check_weekly_timesheets_ir_actions_server
+msgid "Revisión semanal de partes de horas"
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#. odoo-python
+#: code:addons/develoop_planning_timesheet_control/models/hr_employee.py:0
+msgid ""
+"The 'Recipient Department' parameter has not been configured.Please go to "
+"Settings to configure it before continuing."
+msgstr ""
+"El parámetro 'Departamento destinatario' no se ha configurado. Por favor, ve a "
+"Configuración para configurarlo antes de continuar."
+
+#. module: develoop_planning_timesheet_control
+#: model:ir.model,name:develoop_planning_timesheet_control.model_hr_leave
+msgid "Time Off"
+msgstr "Ausencia"

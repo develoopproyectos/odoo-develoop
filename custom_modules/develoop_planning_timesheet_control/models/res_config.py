@@ -6,20 +6,20 @@ class ResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
     absence_reminder_days = fields.Integer(
-        string="Antelación del recordatorio",
+        string="Advance Notice of the Reminder",
         default=5,
         config_parameter="absence_reminder.days",
     )
 
     notify_recipient_department_id = fields.Many2one(
         comodel_name="hr.department",
-        string="Departamento destinatario",
+        string="Recipient Department",
         config_parameter="notify_recipient.department_id",
     )
 
     additional_recipients_employees_ids = fields.Many2many(
         comodel_name="hr.employee",
-        string="Destinatarios adicionales",
+        string="Additional Recipients",
         domain="[('active', '=', True)]",
     )
 

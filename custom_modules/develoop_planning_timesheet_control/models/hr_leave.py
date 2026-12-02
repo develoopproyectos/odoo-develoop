@@ -138,7 +138,8 @@ class HrLeave(models.Model):
         seen_emails = set()
 
         for employee in employees:
-            email = (employee.work_email or "").strip()
+            email = employee.work_email or ""
+            email = " ".join(email.split()).strip()
 
             if email:
                 email_normalized = email.lower()

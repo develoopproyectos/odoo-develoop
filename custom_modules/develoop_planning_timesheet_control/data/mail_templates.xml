@@ -158,5 +158,56 @@
                 </div>
             </field>
         </record>
+
+        <record id="mail_template_absence_reminder" model="mail.template">
+            <field name="name">Absence Reminder</field>
+            <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+
+            <field name="subject">
+                Recordatorio de próximas ausencias - Inicio en {{ ctx.get('reminder_days', 5) }} días ({{ ctx.get('target_date', '') }})
+            </field>
+
+            <field name="body_html" type="html">
+                <div>
+                    <p>Hola,</p>
+                    <p>
+                        Este es un recordatorio de los recursos que estarán
+                        ausentes a partir de dentro de
+                        <strong>
+                            <t t-out="ctx.get('reminder_days', 5)"/>
+                            días
+                        </strong>:
+                    </p>
+
+                    <table style="width: 100%; border-collapse: collapse;" border="1" cellpadding="6" cellspacing="0">
+                        <thead>
+                            <tr style="background-color: #eeeeee;">
+                                <th>Recurso</th>
+                                <th>Departamento / Equipo</th>
+                                <th>Fecha de inicio</th>
+                                <th>Fecha de fin</th>
+                                <th>Duración</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="ctx.get('absence_rows', [])" t-as="row">
+                                <td><t t-out="row.get('employee', '')"/></td>
+                                <td><t t-out="row.get('department', '')"/></td>
+                                <td><t t-out="row.get('date_from', '')"/></td>
+                                <td><t t-out="row.get('date_to', '')"/></td>
+                                <td><t t-out="row.get('duration', '')"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br/>
+                    <p>Por favor, tened en cuenta estas ausencias para la planificación de tareas y proyectos.</p>
+
+                    <p>Un saludo,<br/>
+                    <t t-out="object.company_id.name"/></p>
+                </div>
+            </field>
+
+        </record>
+
     </data>
 </odoo>

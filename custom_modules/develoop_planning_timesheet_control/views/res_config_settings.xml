@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_develoop_custom" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.develoop.custom</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='contract_work_permit_expiration_notify']" position="after">
+                <block title="Notifications" id="leaves_timesheet_block_notifications">
+                    <setting string="Absence Reminder Period" id="absence_reminder_days" title="Number of days before the employee's leave occurs.">
+                        <field name="absence_reminder_days" class="w-25"/><span>Days</span>
+                    </setting>
+                    <setting string="Recipient Department" id="notify_recipient_department">
+                        <field name="notify_recipient_department_id" options="{'no_create': True}"/>
+                    </setting>
+
+                    <setting string="Additional Recipients" id="additional_recipients_employees">
+                        <field name="additional_recipients_employees_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
+
+

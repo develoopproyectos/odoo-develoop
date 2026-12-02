@@ -20,4 +20,15 @@
         <field name="active" eval="True"/>
         <field name="nextcall">2026-10-14 05:00:00</field>
     </record>
+
+    <record id="ir_cron_daily_absence_reminder" model="ir.cron">
+        <field name="name">Recordatorio de ausencias aprobadas</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_absence_reminder()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+        <field name="nextcall">2026-12-02 06:00:00</field>
+    </record>
 </odoo>

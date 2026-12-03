@@ -30,7 +30,7 @@ class HrEmployee(models.Model):
             ("active", "=", True),
             ("department_id.name", "in", department_names),
             ("work_email", "!=", False),
-        ],limit=5)
+        ])
 
         Attendance = self.env["hr.attendance"]
         AnalyticLine = self.env["account.analytic.line"]

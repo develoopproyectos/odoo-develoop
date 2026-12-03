@@ -1,10 +1,28 @@
 
 from datetime import datetime, timedelta, time
 import pytz
-from odoo import api, fields, models
+from odoo import api, fields, models, _
+from odoo.exceptions import UserError
 
 class HrEmployee(models.Model):
     _inherit = "hr.employee"
+
+    @api.model
+    def _get_additional_recipients(self):
+        settings = self.env["res.config.settings"].create({})
+
+        employees = self.env["hr.employee"]
+
+        employees |= settings.additional_recipients_employees_ids.filtered("active")
+
+        # Obtener correos sin duplicados.
+        emails = list(dict.fromkeys(
+            employee.work_email.strip()
+            for employee in employees
+            if employee.work_email and employee.work_email.strip()
+        ))
+
+        return emails
 
     @api.model
     def _cron_check_weekly_timesheets(self):
@@ -188,12 +206,14 @@ class HrEmployee(models.Model):
 
             subject = (f"{template_ctx._render_field('subject', [employee.id])[employee.id]}" f" - {employee.name} - {today.strftime('%d/%m/%Y')}")
 
+            additional_emails = self._get_additional_recipients()
+
             self.env["mail.mail"].create({
                 "subject": subject,
                 "body_html": template_ctx._render_field("body_html", [employee.id])[employee.id],
                 "email_from": template_ctx._render_field("email_from", [employee.id])[employee.id],
                 "email_to": employee.work_email,
-                "email_cc": "lmera@develoop.net, rnoe@develoop.net",
+                "email_cc": ",".join(additional_emails),
                 "auto_delete": True,
             }).send()
 
@@ -291,20 +311,24 @@ class HrEmployee(models.Model):
             "develoop_planning_timesheet_control.mail_template_daily_planning_report"
         )
 
-        project_managers = self.env["hr.employee"].search([
+        settings = self.env["res.config.settings"].create({})
+        # Empleados activos del departamento configurado.
+        if not settings.notify_recipient_department_id:
+            raise UserError(_(
+                "The 'Recipient Department' parameter has not been configured."
+                "Please go to Settings to configure it before continuing."
+            ))
+
+        recipients = self.env["hr.employee"].search([
+            ("department_id", "=", settings.notify_recipient_department_id.id),
             ("active", "=", True),
-            ("department_id.name", "=", "Project Manager"),
             ("work_email", "!=", False),
         ])
 
-        emails = project_managers.mapped("work_email")
-        ## HARDCODE DE CORREOS ##
-        emails.extend([
-            "rnoe@develoop.net",
-            "jpuiggali@develoop.net",
-        ])
+        emails = recipients.mapped("work_email")
 
-        # Eliminar duplicados y correos vacíos
+        additional_emails = self._get_additional_recipients()
+        emails.extend(additional_emails)
         emails = list(set(filter(None, emails)))
 
         if not emails:

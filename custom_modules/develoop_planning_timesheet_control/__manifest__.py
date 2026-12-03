@@ -13,6 +13,7 @@
     "data": [
         "data/mail_templates.xml",
         "data/ir_cron.xml",
+        "views/res_config_settings.xml"
     ],
     'assets': { },
     'demo': [],

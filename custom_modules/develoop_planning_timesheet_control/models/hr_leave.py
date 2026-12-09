@@ -8,12 +8,13 @@ class HrLeave(models.Model):
 
     @api.model
     def _get_absence_reminder_leaves(self):
-        """Obtener ausencias aprobadas de empleados activos de Desarrollo."""
+        """Obtener ausencias aprobadas que coincidan con los próximos 7 días."""
 
         params = self.env["ir.config_parameter"].sudo()
-        days = int(params.get_param("absence_reminder.days", 5) or 5)
+        days = int(params.get_param("absence_reminder.days", 7) or 7)
 
-        target_date = fields.Date.context_today(self) + timedelta(days=days)
+        date_from = fields.Date.context_today(self)
+        date_to = date_from + timedelta(days=days)
 
         employees = self.env["hr.employee"].search([
             ("active", "=", True),
@@ -26,8 +27,10 @@ class HrLeave(models.Model):
         return self.search([
             ("employee_id", "in", employees.ids),
             ("state", "=", "validate"),
-            ("request_date_from", "=", target_date),
-        ], order="employee_id, request_date_from")
+            ("request_date_from", "<=", date_to),
+            ("request_date_to", ">=", date_from),
+        ], order="request_date_from, employee_id")
+
 
     @api.model
     def _format_absence_reminder_number(self, value):

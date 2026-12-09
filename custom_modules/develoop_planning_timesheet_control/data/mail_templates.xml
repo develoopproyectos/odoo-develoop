@@ -167,8 +167,8 @@
                 <div>
                     <p>Hola,</p>
                     <p>
-                        Este es un recordatorio de los recursos que estarán
-                        ausentes a partir de dentro de
+                        Este es un recordatorio de los recursos que estarán 
+                        ausentes en algún momento durante los próximos
                         <strong>
                             <t t-out="ctx.get('reminder_days', 5)"/>
                             días

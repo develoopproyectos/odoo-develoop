@@ -15,8 +15,11 @@
                         <field name="notify_recipient_department_id" options="{'no_create': True}"/>
                     </setting>
 
-                    <setting string="Additional Recipients" id="additional_recipients_employees">
+                    <setting string="Additional Recipients" help="Set up additional recipients for absence scheduling and reminders" id="additional_recipients_employees">
                         <field name="additional_recipients_employees_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </setting>
+                    <setting string="Recipients for Timesheets" help="Set up additional recipients for the timesheet allocation reminder" id="additional_timesheets_recipients_employees">
+                        <field name="additional_timesheets_recipients_employees_ids" widget="many2many_tags" options="{'no_create': True}"/>
                     </setting>
                 </block>
             </xpath>

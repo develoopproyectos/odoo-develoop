@@ -8,12 +8,15 @@ class HrEmployee(models.Model):
     _inherit = "hr.employee"
 
     @api.model
-    def _get_additional_recipients(self):
+    def _get_additional_recipients(self, timesheet=None):
         settings = self.env["res.config.settings"].create({})
 
         employees = self.env["hr.employee"]
 
-        employees |= settings.additional_recipients_employees_ids.filtered("active")
+        if not timesheet:
+            employees |= settings.additional_recipients_employees_ids.filtered("active")
+        else:
+            employees |= settings.additional_timesheets_recipients_employees_ids.filtered("active")
 
         # Obtener correos sin duplicados.
         emails = list(dict.fromkeys(
@@ -60,7 +63,7 @@ class HrEmployee(models.Model):
 
         template = self.env.ref(template_xmlid)
 
-        tolerance = 0.25  # 15 minutos.
+        tolerance = 0.50  # 30 minutos.
 
         def format_hours(hours):
             total_minutes = int(round((hours or 0.0) * 60))
@@ -206,7 +209,7 @@ class HrEmployee(models.Model):
 
             subject = (f"{template_ctx._render_field('subject', [employee.id])[employee.id]}" f" - {employee.name} - {today.strftime('%d/%m/%Y')}")
 
-            additional_emails = self._get_additional_recipients()
+            additional_emails = self._get_additional_recipients(timesheet=True)
 
             self.env["mail.mail"].create({
                 "subject": subject,

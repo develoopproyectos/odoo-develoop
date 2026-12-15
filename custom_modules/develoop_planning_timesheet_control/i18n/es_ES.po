@@ -4,24 +4,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 19.0+e-20260806\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 20:34+0000\n"
-"PO-Revision-Date: 2026-12-02 20:34+0000\n"
+"POT-Creation-Date: 2026-12-15 21:18+0000\n"
+"PO-Revision-Date: 2026-12-15 21:18+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-
-#. module: develoop_planning_timesheet_control
-#: model:mail.template,subject:develoop_planning_timesheet_control.mail_template_absence_reminder
-msgid ""
-"\n"
-"                Recordatorio de próximas ausencias - Inicio en {{ ctx.get('reminder_days', 5) }} días ({{ ctx.get('target_date', '') }})\n"
-"            "
-msgstr ""
 
 #. module: develoop_planning_timesheet_control
 #: model:mail.template,body_html:develoop_planning_timesheet_control.mail_template_timesheet_urgent
@@ -126,7 +118,7 @@ msgstr ""
 "                        <span>\n"
 "                            (días pendientes:\n"
 "                            <t t-out=\"len(ctx.get('Dias_Faltantes', []))\"/>)\n"
-"                        </span>.&nbsp;<br/><br/>Esto puede ocurrir por dos motivos: o bien te has olvidado de imputar horas en tu parte de trabajo, \n"
+"                        </span>.<br/><br/>Esto puede ocurrir por dos motivos: o bien te has olvidado de imputar horas en tu parte de trabajo, \n"
 "                        o bien las horas de tu fichaje de asistencia no coinciden con las horas imputadas. Recuerda que es muy importante \n"
 "                        que ambos registros cuadren y tengan la misma cantidad de horas.\n"
 "                    </p>\n"
@@ -210,8 +202,8 @@ msgid ""
 "<div>\n"
 "                    <p>Hola,</p>\n"
 "                    <p>\n"
-"                        Este es un recordatorio de los recursos que estarán\n"
-"                        ausentes a partir de dentro de\n"
+"                        Este es un recordatorio de los recursos que estarán \n"
+"                        ausentes en algún momento durante los próximos\n"
 "                        <strong>\n"
 "                            <t t-out=\"ctx.get('reminder_days', 5)\"/>\n"
 "                            días\n"
@@ -240,7 +232,6 @@ msgid ""
 "                    </table>\n"
 "                    <br/>\n"
 "                    <p>Por favor, tened en cuenta estas ausencias para la planificación de tareas y proyectos.</p>\n"
-"\n"
 "                    <p>Un saludo,<br/>\n"
 "                    <t t-out=\"object.company_id.name\"/></p>\n"
 "                </div>\n"
@@ -263,13 +254,19 @@ msgid "Absence Reminder Period"
 msgstr "Periodo de Recordatorio de Ausencias"
 
 #. module: develoop_planning_timesheet_control
+#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_res_config_settings__additional_recipients_employees_ids
 #: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
 msgid "Additional Recipients"
-msgstr "Destinatarios Adicionales"
+msgstr "Destinatarios adicionales"
+
+#. module: develoop_planning_timesheet_control
+#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_res_config_settings__additional_timesheets_recipients_employees_ids
+msgid "Additional Timesheets Recipients"
+msgstr "Destinatarios adicionales parte de horas"
 
 #. module: develoop_planning_timesheet_control
 #: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_res_config_settings__absence_reminder_days
-msgid "Antelación del recordatorio"
+msgid "Advance Notice of the Reminder"
 msgstr "Antelación del recordatorio"
 
 #. module: develoop_planning_timesheet_control
@@ -292,11 +289,6 @@ msgstr ""
 #: model:ir.model,name:develoop_planning_timesheet_control.model_res_config_settings
 msgid "Config Settings"
 msgstr "Opciones de Configuración"
-
-#. module: develoop_planning_timesheet_control
-#: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_res_config_settings__additional_recipients_employees_ids
-msgid "Additional Recipients"
-msgstr "Destinatarios adicionales"
 
 #. module: develoop_planning_timesheet_control
 #: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_hr_employee__display_name
@@ -325,17 +317,30 @@ msgstr "Notificaciones"
 #. module: develoop_planning_timesheet_control
 #: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
 msgid "Number of days before the employee's leave occurs."
-msgstr "Número de días que faltan para que comiencen las ausencias del empleado."
+msgstr ""
+"Número de días que faltan para que comiencen las ausencias del empleado."
 
 #. module: develoop_planning_timesheet_control
-#: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
 #: model:ir.model.fields,field_description:develoop_planning_timesheet_control.field_res_config_settings__notify_recipient_department_id
+#: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
 msgid "Recipient Department"
 msgstr "Departamento destinatario"
 
 #. module: develoop_planning_timesheet_control
+#: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
+msgid "Recipients for Timesheets"
+msgstr "Destinatarios de recordatorio de asistencia/parte de horas"
+
+#. module: develoop_planning_timesheet_control
 #: model:ir.actions.server,name:develoop_planning_timesheet_control.ir_cron_daily_absence_reminder_ir_actions_server
 msgid "Recordatorio de ausencias aprobadas"
+msgstr ""
+
+#. module: develoop_planning_timesheet_control
+#: model:mail.template,subject:develoop_planning_timesheet_control.mail_template_absence_reminder
+msgid ""
+"Recordatorio de próximas ausencias - Inicio en {{ ctx.get('reminder_days', "
+"5) }} días ({{ ctx.get('target_date', '') }})"
 msgstr ""
 
 #. module: develoop_planning_timesheet_control
@@ -367,14 +372,24 @@ msgid "Revisión semanal de partes de horas"
 msgstr ""
 
 #. module: develoop_planning_timesheet_control
+#: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
+msgid "Set up additional recipients for absence scheduling and reminders"
+msgstr "Configura destinatarios adicionales para la planificacion  y recordatorio de ausencias"
+
+#. module: develoop_planning_timesheet_control
+#: model_terms:ir.ui.view,arch_db:develoop_planning_timesheet_control.res_config_settings_view_form_develoop_custom
+msgid "Set up additional recipients for the timesheet allocation reminder"
+msgstr "Configura destinatarios adicionales para el recordatorio de imputacion de horas de trabajo"
+
+#. module: develoop_planning_timesheet_control
 #. odoo-python
 #: code:addons/develoop_planning_timesheet_control/models/hr_employee.py:0
 msgid ""
 "The 'Recipient Department' parameter has not been configured.Please go to "
 "Settings to configure it before continuing."
 msgstr ""
-"El parámetro 'Departamento destinatario' no se ha configurado. Por favor, ve a "
-"Configuración para configurarlo antes de continuar."
+"El parámetro 'Departamento destinatario' no se ha configurado. Por favor, ve"
+" a Configuración para configurarlo antes de continuar."
 
 #. module: develoop_planning_timesheet_control
 #: model:ir.model,name:develoop_planning_timesheet_control.model_hr_leave

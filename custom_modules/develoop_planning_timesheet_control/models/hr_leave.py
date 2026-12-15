@@ -151,6 +151,23 @@ class HrLeave(models.Model):
         return emails
 
     @api.model
+    def _get_additional_recipients(self):
+        settings = self.env["res.config.settings"].create({})
+
+        employees = self.env["hr.employee"]
+
+        employees |= settings.additional_recipients_employees_ids.filtered("active")
+
+        # Obtener correos sin duplicados.
+        emails = list(dict.fromkeys(
+            employee.work_email.strip()
+            for employee in employees
+            if employee.work_email and employee.work_email.strip()
+        ))
+
+        return emails
+
+    @api.model
     def _cron_send_absence_reminder(self):
         """Enviar el resumen diario de próximas ausencias."""
 
